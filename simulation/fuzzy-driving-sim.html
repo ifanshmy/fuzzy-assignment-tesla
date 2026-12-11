@@ -1030,7 +1030,8 @@ function syncScene(dt,now){
 
 /* ================= Sound ================= */
 let AC=null,snd=null,soundOn=true;
-function initSound(){if(AC){AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+function initSound(){if(AC){if(AC.state==='suspended')AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+ if(AC.state==='suspended')AC.resume();
  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const src=()=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s;};
  const master=AC.createGain();master.gain.value=soundOn?1.25:0;const comp=AC.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=8;comp.ratio.value=4;master.connect(comp).connect(AC.destination);
@@ -1054,8 +1055,10 @@ function soundTick(){if(!snd||AC.state!=='running')return;const v=S.v,t=AC.curre
  snd.o.frequency.setTargetAtTime(55+v*9,t,.08);snd.og.gain.setTargetAtTime(.012+Math.max(0,S.ax)*.01,t,.1);
  const on=S.sig!==0&&S.blink;if(on!==snd.lastBlink){snd.lastBlink=on;const c=AC.createOscillator(),g=AC.createGain();c.type='square';c.frequency.value=on?1900:1500;
   g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.0001,t+.03);c.connect(g).connect(snd.master);c.start(t);c.stop(t+.04);}}
-const firstGesture=()=>{if(soundOn)initSound();};
-window.addEventListener('pointerdown',firstGesture,{once:true});window.addEventListener('keydown',firstGesture,{once:true});
+const firstGesture=()=>{if(soundOn&&(!AC||AC.state!=='running'))initSound();};
+window.addEventListener('pointerdown',firstGesture);window.addEventListener('keydown',firstGesture);
+window.startSimSound=()=>{if(soundOn)initSound();};
+window.addEventListener('message',e=>{if(e.origin===window.location.origin&&e.data?.type==='sim:start-sound'&&soundOn)initSound();});
 
 /* ================= Panel: gauge, charts, readouts ================= */
 const TX=v=>150-v*3.05;

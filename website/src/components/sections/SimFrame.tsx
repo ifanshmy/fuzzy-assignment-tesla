@@ -19,9 +19,24 @@ export function SimFrame() {
     if (frame.current?.contentDocument?.readyState === "complete") setLoaded(true);
   }, []);
 
+  const startSimSound = () => {
+    const win = frame.current?.contentWindow as (Window & { startSimSound?: () => void }) | null;
+    if (!win) return;
+    try {
+      if (typeof win.startSimSound === "function") {
+        win.startSimSound();
+        return;
+      }
+    } catch {
+      // Fall back to postMessage if direct access is unavailable.
+    }
+    win.postMessage({ type: "sim:start-sound" }, window.location.origin);
+  };
+
   const engage = () => {
     setActive(true);
     sound.engage();
+    startSimSound();
     frame.current?.focus();
   };
 
