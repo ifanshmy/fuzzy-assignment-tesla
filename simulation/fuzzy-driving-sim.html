@@ -1033,7 +1033,7 @@ let AC=null,snd=null,soundOn=true;
 function initSound(){if(AC){AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const src=()=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s;};
- const master=AC.createGain();master.gain.value=soundOn?1:0;master.connect(AC.destination);
+ const master=AC.createGain();master.gain.value=soundOn?1.25:0;const comp=AC.createDynamicsCompressor();comp.threshold.value=-10;comp.knee.value=8;comp.ratio.value=4;master.connect(comp).connect(AC.destination);
  const chain=(type,f,q)=>{const s=src(),fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(master);return g;};
  const o=AC.createOscillator();o.type='sawtooth';const of=AC.createBiquadFilter();of.type='lowpass';of.frequency.value=900;const og=AC.createGain();og.gain.value=0;o.connect(of).connect(og).connect(master);o.start();
  snd={buf,master,rg:chain('bandpass',380,.6),wg:chain('lowpass',700),sg:chain('bandpass',2300,7),og,o,lastBlink:false};}
@@ -1048,8 +1048,8 @@ function crashSound(sev){if(!snd||AC.state!=='running'||!soundOn)return;const t=
  for(let k=0;k<9;k++)noiseHit(t+.04+Math.random()*.45,rnd(.04,.12),'highpass',rnd(3500,7000),.22*a,0);
  for(let k=0;k<4;k++)noiseHit(t+.5+Math.random()*.9,rnd(.05,.15),'bandpass',rnd(600,1800),.12*a,4);}
 function soundTick(){if(!snd||AC.state!=='running')return;const v=S.v,t=AC.currentTime;
- snd.master.gain.setTargetAtTime(soundOn?1:0,t,.05);
- snd.rg.gain.setTargetAtTime(Math.min(1,v/30)*.3,t,.1);snd.wg.gain.setTargetAtTime(Math.min(1.2,Math.pow(v/33,2))*.26,t,.1);
+ snd.master.gain.setTargetAtTime(soundOn?1.25:0,t,.05);
+ snd.rg.gain.setTargetAtTime(Math.min(1,v/30)*.22,t,.1);snd.wg.gain.setTargetAtTime(Math.pow(v/33,2)*.22,t,.1);
  snd.sg.gain.setTargetAtTime(smooth(4.5,8.5,-S.ax)*smooth(2,8,v)*.16+smooth(.5,.9,Math.abs(S.ay)/9)*smooth(10,20,v)*.08,t,.04);
  snd.o.frequency.setTargetAtTime(55+v*9,t,.08);snd.og.gain.setTargetAtTime(.012+Math.max(0,S.ax)*.01,t,.1);
  const on=S.sig!==0&&S.blink;if(on!==snd.lastBlink){snd.lastBlink=on;const c=AC.createOscillator(),g=AC.createGain();c.type='square';c.frequency.value=on?1900:1500;
