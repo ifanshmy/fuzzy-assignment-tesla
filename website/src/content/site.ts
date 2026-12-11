@@ -168,7 +168,6 @@ export const conclusion = {
   closing: "Steer by degrees.",
   downloads: [
     { label: "Report (PDF)", key: "pdf" },
-    { label: "Report (HTML)", key: "html" },
     { label: "Python source", key: "python" },
     { label: "Simulation", key: "sim" },
   ] as const,
