@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  /* Tier 1: raw values, the only place literals appear */
+  --raw-ink-990: #08090b;
+  --raw-ink-950: #0d0f12;
+  --raw-ink-900: #13161a;
+  --raw-ink-800: #1d2127;
+  --raw-ink-700: #2a2f36;
+  --raw-fog-50: #eef1f3;
+  --raw-fog-300: #b4bcc3;
+  --raw-fog-500: #8a939b;
+  --raw-mint-300: #6ee7cf;
+  --raw-blue-400: #6b9bf2;
+  --raw-amber-400: #f2b84b;
+  --raw-red-400: #f0716b;
+
+  /* Tier 2: roles */
+  --background: var(--raw-ink-990);
+  --surface: var(--raw-ink-950);
+  --surface-2: var(--raw-ink-900);
+  --line: var(--raw-ink-800);
+  --line-strong: var(--raw-ink-700);
+  --foreground: var(--raw-fog-50);
+  --muted: var(--raw-fog-500);
+  --soft: var(--raw-fog-300);
+  --accent: var(--raw-mint-300);
+  --set-1: var(--raw-blue-400);
+  --set-2: var(--raw-amber-400);
+  --set-3: var(--raw-red-400);
+}
+
+/* Tier 3: Tailwind theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-set-1: var(--set-1);
+  --color-set-2: var(--set-2);
+  --color-set-3: var(--set-3);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --text-impact: 5.5rem;
+  --text-impact--line-height: 0.95;
+  --text-impact--letter-spacing: -0.045em;
+  --text-display: 3rem;
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+  --ease-plate: cubic-bezier(0.33, 0, 0, 1);
+}
+
+@custom-variant short (@media (max-height: 500px));
+
+html {
+  font-size: 16px;
+  color-scheme: dark;
+}
+@media (max-width: 1440px) and (min-width: 1280px) {
+  html { font-size: 1.111111vw; }
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Range inputs, styled once */
+input[type="range"].fis-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 1.5rem;
+  cursor: pointer;
+}
+input[type="range"].fis-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line-strong) var(--fill, 50%));
+}
+input[type="range"].fis-range::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 50%), var(--line-strong) var(--fill, 50%));
+}
+input[type="range"].fis-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--foreground);
+  border: 3px solid var(--background);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform 150ms var(--ease-entrance);
+}
+input[type="range"].fis-range::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--foreground);
+  border: 3px solid var(--background);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="range"].fis-range:active::-webkit-slider-thumb { transform: scale(1.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+[class*="animate-[eq"] { transform-origin: bottom; }

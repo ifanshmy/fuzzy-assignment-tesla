@@ -11,10 +11,19 @@ Fuzzy Inference System for autonomous vehicle steering, built for KKMM4843 Artif
 
 | Folder | What is inside |
 | --- | --- |
+| [`website/`](website) | The report dashboard: a one-page site with the simulation as the hero and live, interactive charts for every FIS stage. Deployed to GitHub Pages. |
 | [`simulation/`](simulation) | `fuzzy-driving-sim.html`, a single-file 3D driving simulation (Kuala Lumpur street) where the car steers around obstacles using the FIS live. Open it in a browser, no build needed. `screens/` has screenshots. |
 | [`report/`](report) | The assignment report (`FIS_Steering_Report_A200958.pdf` and `report.html`), the Python implementation `fis_steering.py`, and the figures it generates. |
 
 ## Run
+
+Dashboard website (Node 20+):
+
+```bash
+cd website
+npm install
+npm run dev
+```
 
 Simulation: open `simulation/fuzzy-driving-sim.html` in a modern browser.
 
