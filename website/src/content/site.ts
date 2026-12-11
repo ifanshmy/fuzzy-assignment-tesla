@@ -150,11 +150,11 @@ export const surfaceCopy = {
 };
 
 export const figures = {
-  title: "Figures from the report",
+  title: "Figures from the Python program and the simulation",
   items: [
     { src: "/report/figures/fig1_membership.png", caption: "Membership functions with the example inputs" },
     { src: "/report/figures/fig2_rule_evaluation.png", caption: "Rule evaluation for the four fired rules" },
-    { src: "/report/figures/fig3_aggregation_cog.png", caption: "Aggregated output and each defuzzification method" },
+    { src: "/report/figures/fig3_aggregation_cog.png", caption: "Aggregated output set and its centre of gravity" },
     { src: "/report/figures/fig4_control_surface.png", caption: "3D control surface" },
     { src: "/report/figures/fig5_simulation.jpg", caption: "The same FIS in the 3D simulation at 12 m, 70 km/h" },
   ],

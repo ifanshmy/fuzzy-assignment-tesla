@@ -231,25 +231,16 @@ def fig_rules(d0, v0, alphas):
 
 
 def fig_aggregate(agg, clipped, alphas, z_cog, z_wa, z_mom, fom, lom):
-    fig, ax = plt.subplots(figsize=(3.5, 2.55))
+    fig, ax = plt.subplots(figsize=(4.2, 2.3))
     for name, c in zip(STEER, COL.values()):
         ax.plot(steer_u, STEER_MF[name], color=c, lw=0.9, ls="--", alpha=0.7, label=name)
     ax.fill_between(steer_u, agg, color="#718096", alpha=0.35, label="Aggregated (max)")
     ax.plot(steer_u, agg, color="#2d3748", lw=1.5)
     ax.axvline(z_cog, color="k", lw=1.6)
     ax.text(z_cog + 0.5, 0.93, f"COG = {z_cog:.2f}°", fontsize=8, fontweight="bold")
-    ax.axvline(z_wa, color="#805ad5", lw=1.0, ls="-.")
-    ax.text(z_wa + 0.5, 0.80, f"WA = {z_wa:.2f}°", fontsize=7.5, color="#805ad5")
-    ax.axvline(z_mom, color="#2f855a", lw=1.0, ls=":")
-    ax.text(z_mom - 0.5, 0.67, f"MOM = {z_mom:.1f}°", fontsize=7.5, color="#2f855a",
-            ha="right", bbox=BOX)
-    ax.annotate("", xy=(fom, 0.43), xytext=(lom, 0.43),
-                arrowprops=dict(arrowstyle="<->", color="#2f855a", lw=0.8))
-    ax.text((fom + lom) / 2, 0.46, f"FOM {fom:.0f}° … LOM {lom:.0f}°", ha="center",
-            fontsize=6.8, color="#2f855a", bbox=BOX)
     ax.set_xlim(0, 45); ax.set_ylim(0, 1.05)
     ax.set_xlabel("Steering angle (°)"); ax.set_ylabel("Membership µ")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=6.8,
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.25), ncol=4, fontsize=7,
               handlelength=1.6, columnspacing=0.9)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig3_aggregation_cog.png"), dpi=300)

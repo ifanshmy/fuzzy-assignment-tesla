@@ -63,7 +63,7 @@ export function Figures() {
     <section aria-labelledby="figures-title" className="mx-auto max-w-[90rem] px-5 pb-8 lg:px-10">
       <h2 id="figures-title" className="font-mono text-eyebrow uppercase text-muted">{figures.title}</h2>
       <ul className="mt-6 flex snap-x gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]">
-        {figures.items.map((f, i) => (
+        {figures.items.map((f) => (
           <li key={f.src} className="w-[min(78vw,26rem)] shrink-0 snap-start">
             <a href={asset(f.src)} target="_blank" rel="noopener" className="group block">
               <div className="overflow-hidden rounded-md border border-line bg-paper">
@@ -71,7 +71,7 @@ export function Figures() {
                 <img src={asset(f.src)} alt={f.caption} loading="lazy"
                   className="aspect-[16/10] w-full object-contain transition-transform duration-500 ease-entrance group-hover:scale-[1.03]" />
               </div>
-              <p className="mt-3 text-sm text-soft"><span className="font-mono text-muted">Fig. {i + 1}</span> · {f.caption} <span aria-hidden>↗</span></p>
+              <p className="mt-3 text-sm text-soft">{f.caption} <span aria-hidden>↗</span></p>
             </a>
           </li>
         ))}

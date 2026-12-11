@@ -4,166 +4,122 @@
 <meta charset="utf-8">
 <title>Fuzzy Inference System for Autonomous Vehicle Steering Control - A200958</title>
 <style>
-  /* Gaya UKM layout: A4, margins T30 B25 L38 R25 mm, Times New Roman, justified,
-     headings 11 pt bold, captions and tables 10 pt, page number top-right (added at print). */
+  /* Gaya UKM (2015): A4; margins top 30, bottom 25, left 38, right 25 mm; Times New Roman;
+     text 12 pt, 1.5 spacing, justified, one blank line between paragraphs, 12.7 mm indent
+     (first paragraph under a heading not indented); headings 11 pt bold; table and figure
+     captions and contents 10 pt; table caption above, figure caption below; equations
+     numbered at the right margin; references single-spaced, hanging indent 12.5 mm;
+     page number top-right (added at print). */
   @page { size: A4; margin: 30mm 25mm 25mm 38mm; }
-  :root { --fs: 11pt; --lh: 1.17; }
-  body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: var(--fs); line-height: var(--lh); color: #000; margin: 0; }
-  h2 { font-size: 11pt; font-weight: bold; text-transform: uppercase; margin: 8pt 0 3pt; break-after: avoid; }
-  h2 .n { display: inline-block; width: 10mm; }
-  p { margin: 0 0 5pt; text-align: justify; text-indent: 12.7mm; }
-  h2 + p, .noind, table + p, figure + p, .eqn + p, .side + p { text-indent: 0; }
-  figure { margin: 6pt 0 7pt; text-align: center; break-inside: avoid; }
+  body { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+  h2 { font-size: 11pt; font-weight: bold; text-transform: uppercase; line-height: 1.5; margin: 0 0 18pt; break-after: avoid; }
+  h2 .n { display: inline-block; width: 12.7mm; }
+  p { margin: 0 0 18pt; text-align: justify; text-indent: 12.7mm; }
+  h2 + p, .noind { text-indent: 0; }
+  figure { margin: 0 0 18pt; text-align: center; break-inside: avoid; }
   figure img { max-width: 100%; display: block; margin: 0 auto; }
-  figcaption, .cap { font-size: 10pt; text-align: center; line-height: 1.2; }
-  figcaption { margin-top: 3pt; }
-  .cap { margin: 6pt 0 2pt; break-after: avoid; }
-  table.t { border-collapse: collapse; font-size: 10pt; line-height: 1.2; margin: 0 auto 7pt; break-inside: avoid;
+  figcaption, .cap { font-size: 10pt; text-align: center; line-height: 1.15; }
+  figcaption { margin-top: 4pt; }
+  .cap { margin: 0 0 4pt; break-after: avoid; }
+  table.t { border-collapse: collapse; font-size: 10pt; line-height: 1.15; margin: 0 auto 18pt; break-inside: avoid;
             border-top: 0.9pt solid #000; border-bottom: 0.9pt solid #000; }
-  table.t th { border-bottom: 0.6pt solid #000; font-weight: bold; padding: 2pt 7pt; text-align: center; }
-  table.t td { padding: 1.5pt 7pt; text-align: center; }
+  table.t th { border-bottom: 0.6pt solid #000; font-weight: bold; padding: 3pt 8pt; text-align: center; }
+  table.t td { padding: 2pt 8pt; text-align: center; }
   table.t td.l, table.t th.l { text-align: left; }
-  table.eqn { width: 100%; border-collapse: collapse; margin: 3pt 0 5pt; }
+  table.eqn { width: 100%; border-collapse: collapse; margin: -6pt 0 12pt; }
   table.eqn tr { break-inside: avoid; }
-  table.eqn td { padding: 1pt 0; vertical-align: middle; }
+  table.eqn td { padding: 0; vertical-align: middle; line-height: 1.5; }
   table.eqn td.e { text-align: center; }
-  table.eqn td.no { width: 14mm; text-align: right; white-space: nowrap; }
-  .side { display: flex; gap: 6mm; align-items: center; break-inside: avoid; margin: 4pt 0 6pt; }
-  .side > * { flex: 1 1 0; }
-  .side figure, .side table { margin-top: 0; margin-bottom: 0; }
-  i.v { font-style: italic; }
-  .refs p { text-indent: -12.5mm; padding-left: 12.5mm; text-align: left; margin-bottom: 5pt; line-height: 1.15; }
+  table.eqn td.no { width: 16mm; text-align: right; white-space: nowrap; }
+  table.nw td, table.nw th { white-space: nowrap; padding-left: 4pt; padding-right: 4pt; }
+  .side { display: flex; gap: 5mm; align-items: flex-end; break-inside: avoid; margin: 0 0 18pt; }
+  .side figure { margin: 0; }
   .refs h2 { text-align: center; }
-  sub, sup { line-height: 0; }
+  .refs p { line-height: 1.0; text-indent: -12.5mm; padding-left: 12.5mm; text-align: left; margin: 0 0 12pt; }
+  .newpage { break-before: page; }
+  sub { line-height: 0; }
 </style>
 </head>
 <body>
 
-<h2><span class="n">1</span>PROBLEM FORMULATION</h2>
-<p>An autonomous vehicle must decide how sharply to steer away from an obstacle detected ahead. A human driver reasons in words, for example &ldquo;if the obstacle is near and the vehicle is fast, turn sharply&rdquo;. Fuzzy logic represents such linguistic imprecision through partial membership in fuzzy sets (Zadeh 1965), and a Fuzzy Inference System (FIS) maps crisp sensor readings to a crisp steering command. Two input linguistic variables and one output linguistic variable were defined: distance to obstacle <i class="v">d</i> (universe of discourse 0&ndash;50 m; Near, Medium, Far), vehicle speed <i class="v">v</i> (0&ndash;120 km/h; Slow, Medium, Fast) and steering angle magnitude <i class="v">z</i> (0&ndash;45&deg;; Small, Moderate, Sharp).</p>
-<p>The FIS is organised into the four main components of a fuzzy controller: the fuzzifier, the knowledge base, the inference engine and the defuzzifier (Nurhasyimah 2026). A Mamdani inference engine (Mamdani &amp; Assilian 1975) was used, with the minimum operator for AND, clipping for implication, maximum aggregation and Centre of Gravity (COG) defuzzification. The model was implemented in Python with NumPy and Matplotlib, and the COG result was cross-checked with scikit-fuzzy (scikit-fuzzy n.d.). A worked example of <i class="v">d</i> = 12 m and <i class="v">v</i> = 70 km/h is carried through every stage.</p>
+<h2><span class="n">1</span>INTRODUCTION</h2>
+<p>A Fuzzy Inference System (FIS) was developed to set the steering angle of an autonomous vehicle that must avoid an obstacle ahead. The inputs are the distance to the obstacle and the vehicle speed, and the output is the steering angle. A Mamdani system (Mamdani &amp; Assilian 1975) was used with its four components: fuzzifier, knowledge base, inference engine and defuzzifier (Nurhasyimah 2026). It was implemented in Python, and a worked example of 12 m at 70 km/h is followed through every stage.</p>
 
-<h2><span class="n">2</span>FUZZIFIER (FUZZIFICATION)</h2>
-<p>Fuzzification defines the fuzzy sets and determines the degree of membership &mu; of each crisp input in those sets. Linear membership functions (MFs) were selected for their computational simplicity: triangular MFs for the middle sets and trapezoidal (shoulder) MFs for the sets at the edges of each universe. Table 2.1 lists the parameters.</p>
-<div class="cap">Table 2.1&nbsp;&nbsp;&nbsp;Fuzzy sets and membership function parameters</div>
-<table class="t">
-  <tr><th class="l">Variable</th><th>Fuzzy set 1</th><th>Fuzzy set 2</th><th>Fuzzy set 3</th></tr>
+<h2><span class="n">2</span>FUZZIFICATION</h2>
+<p>Each variable (distance 0&ndash;50 m, speed 0&ndash;120 km/h, steering 0&ndash;45&deg;) has three fuzzy sets with triangular (tri) and trapezoidal (trap) membership functions, as listed in Table 2.1 and plotted in Figure 2.1.</p>
+<div class="cap">Table 2.1&nbsp;&nbsp;&nbsp;Fuzzy sets and membership functions</div>
+<table class="t nw">
+  <tr><th class="l">Variable</th><th>Set 1</th><th>Set 2</th><th>Set 3</th></tr>
   <tr><td class="l">Distance (m)</td><td>Near: trap(0, 0, 0, 20)</td><td>Medium: tri(10, 25, 40)</td><td>Far: trap(30, 40, 50, 50)</td></tr>
   <tr><td class="l">Speed (km/h)</td><td>Slow: trap(0, 0, 30, 50)</td><td>Medium: tri(40, 60, 80)</td><td>Fast: trap(60, 100, 120, 120)</td></tr>
   <tr><td class="l">Steering (&deg;)</td><td>Small: tri(0, 10, 20)</td><td>Moderate: tri(15, 25, 35)</td><td>Sharp: trap(30, 40, 45, 45)</td></tr>
 </table>
-<p>Each MF is formed from straight lines, which gives the piecewise line equations in Table 2.2 (&mu; = 0 outside the ranges shown). Figure 2.1 plots the resulting MFs.</p>
-<div class="cap">Table 2.2&nbsp;&nbsp;&nbsp;Membership function line equations</div>
-<table class="t">
-  <tr><th class="l">Distance <i>d</i> (m)</th><th class="l">Speed <i>v</i> (km/h)</th><th class="l">Steering <i>z</i> (&deg;)</th></tr>
-  <tr><td class="l">&mu;<sub>Near</sub> = (20 &minus; <i>d</i>)/20, 0&ndash;20</td><td class="l">&mu;<sub>Slow</sub> = 1, 0&ndash;30; (50 &minus; <i>v</i>)/20, 30&ndash;50</td><td class="l">&mu;<sub>Small</sub> = <i>z</i>/10, 0&ndash;10; (20 &minus; <i>z</i>)/10, 10&ndash;20</td></tr>
-  <tr><td class="l">&mu;<sub>Medium</sub> = (<i>d</i> &minus; 10)/15, 10&ndash;25;<br>&emsp;(40 &minus; <i>d</i>)/15, 25&ndash;40</td><td class="l">&mu;<sub>Medium</sub> = (<i>v</i> &minus; 40)/20, 40&ndash;60;<br>&emsp;(80 &minus; <i>v</i>)/20, 60&ndash;80</td><td class="l">&mu;<sub>Moderate</sub> = (<i>z</i> &minus; 15)/10, 15&ndash;25;<br>&emsp;(35 &minus; <i>z</i>)/10, 25&ndash;35</td></tr>
-  <tr><td class="l">&mu;<sub>Far</sub> = (<i>d</i> &minus; 30)/10, 30&ndash;40; 1, 40&ndash;50</td><td class="l">&mu;<sub>Fast</sub> = (<i>v</i> &minus; 60)/40, 60&ndash;100; 1, 100&ndash;120</td><td class="l">&mu;<sub>Sharp</sub> = (<i>z</i> &minus; 30)/10, 30&ndash;40; 1, 40&ndash;45</td></tr>
-</table>
 <figure>
   <img src="figures/fig1_membership.png" style="width:100%">
-  <figcaption>Figure 2.1&nbsp;&nbsp;&nbsp;Membership functions of (a) distance, (b) speed and (c) steering angle; dashed lines mark the example inputs</figcaption>
+  <figcaption>Figure 2.1&nbsp;&nbsp;&nbsp;Membership functions; dashed lines mark the example inputs</figcaption>
 </figure>
-<p>For the example input, the affected fuzzy sets are Near and Medium for distance, and Medium and Fast for speed, while &mu;<sub>Far</sub>(12) = &mu;<sub>Slow</sub>(70) = 0:</p>
+<p>For the example input, the membership degrees follow from the straight-line equations of the affected sets; all other sets give &mu; = 0:</p>
 <table class="eqn">
-  <tr><td class="e">&mu;<sub>Near</sub>(12) = (20 &minus; 12)/20 = <b>0.40</b>&emsp;&emsp;&mu;<sub>Medium</sub>(12) = (12 &minus; 10)/15 = <b>0.13</b></td><td class="no">&hellip;(2.1)</td></tr>
-  <tr><td class="e">&mu;<sub>Medium</sub>(70) = (80 &minus; 70)/20 = <b>0.50</b>&emsp;&emsp;&mu;<sub>Fast</sub>(70) = (70 &minus; 60)/40 = <b>0.25</b></td><td class="no">&hellip;(2.2)</td></tr>
+  <tr><td class="e">&mu;<sub>Near</sub>(12) = (20 &minus; 12)/20 = 0.40,&emsp;&mu;<sub>Medium</sub>(12) = (12 &minus; 10)/15 = 0.13</td><td class="no">&hellip;(2.1)</td></tr>
+  <tr><td class="e">&mu;<sub>Medium</sub>(70) = (80 &minus; 70)/20 = 0.50,&emsp;&mu;<sub>Fast</sub>(70) = (70 &minus; 60)/40 = 0.25</td><td class="no">&hellip;(2.2)</td></tr>
 </table>
 
-<h2><span class="n">3</span>KNOWLEDGE BASE (RULE BASE)</h2>
-<p>The knowledge base contains nine production rules covering every combination of the input sets (Table 3.1). The closer the obstacle and the faster the vehicle, the less time is available, so a larger avoidance angle is required; a far obstacle needs only a small correction.</p>
-<div class="side" style="align-items:flex-start">
-  <div>
-    <div class="cap" style="margin-top:0">Table 3.1&nbsp;&nbsp;&nbsp;Rule base (output = steering angle)</div>
-    <table class="t">
-      <tr><th class="l">Distance \ Speed</th><th>Slow</th><th>Medium</th><th>Fast</th></tr>
-      <tr><td class="l"><b>Near</b></td><td>Moderate</td><td>Moderate</td><td>Sharp</td></tr>
-      <tr><td class="l"><b>Medium</b></td><td>Small</td><td>Small</td><td>Moderate</td></tr>
-      <tr><td class="l"><b>Far</b></td><td>Small</td><td>Small</td><td>Small</td></tr>
-    </table>
-  </div>
-  <div style="font-size:10pt; line-height:1.25;">
-    RULE 1: IF distance is near AND speed is slow THEN steering is moderate<br>
-    RULE 2: IF distance is near AND speed is medium THEN steering is moderate<br>
-    RULE 3: IF distance is near AND speed is fast THEN steering is sharp<br>
-    RULES 4&ndash;9 follow Table 3.1 row by row (e.g. RULE 6: IF distance is medium AND speed is fast THEN steering is moderate).
-  </div>
-</div>
-
-<h2><span class="n">4</span>INFERENCE ENGINE (MAMDANI)</h2>
-<p>Rule evaluation matches the fuzzified inputs against the knowledge base. Because the antecedents are joined by AND, the firing strength of each rule is the minimum of its antecedent memberships, &alpha; = min(&mu;<sub>distance</sub>, &mu;<sub>speed</sub>), and the consequent fuzzy set is clipped at height &alpha;. For the example input, four of the nine rules fire (Table 4.1); the remaining five have &alpha; = 0 because &mu;<sub>Far</sub> = 0 or &mu;<sub>Slow</sub> = 0. Figure 4.1 shows the evaluation graphically.</p>
-<div class="cap">Table 4.1&nbsp;&nbsp;&nbsp;Firing strengths of the rules for <i>d</i> = 12 m and <i>v</i> = 70 km/h</div>
+<h2><span class="n">3</span>KNOWLEDGE BASE</h2>
+<p>Nine rules were written in the form IF distance is &hellip; AND speed is &hellip; THEN steering is &hellip; (Table 3.1). The nearer the obstacle and the faster the vehicle, the sharper the turn.</p>
+<div class="cap">Table 3.1&nbsp;&nbsp;&nbsp;Rule base (steering angle)</div>
 <table class="t">
-  <tr><th>Rule</th><th class="l">IF distance is</th><th class="l">AND speed is</th><th class="l">THEN steering is</th><th>&alpha; = min</th></tr>
-  <tr><td>2</td><td class="l">near (0.40)</td><td class="l">medium (0.50)</td><td class="l">moderate</td><td><b>0.40</b></td></tr>
-  <tr><td>3</td><td class="l">near (0.40)</td><td class="l">fast (0.25)</td><td class="l">sharp</td><td><b>0.25</b></td></tr>
-  <tr><td>5</td><td class="l">medium (0.13)</td><td class="l">medium (0.50)</td><td class="l">small</td><td><b>0.13</b></td></tr>
-  <tr><td>6</td><td class="l">medium (0.13)</td><td class="l">fast (0.25)</td><td class="l">moderate</td><td><b>0.13</b></td></tr>
-  <tr><td>1, 4, 7&ndash;9</td><td class="l" colspan="3">at least one antecedent has &mu; = 0</td><td>0</td></tr>
+  <tr><th class="l">Distance \ Speed</th><th>Slow</th><th>Medium</th><th>Fast</th></tr>
+  <tr><td class="l">Near</td><td>Moderate</td><td>Moderate</td><td>Sharp</td></tr>
+  <tr><td class="l">Medium</td><td>Small</td><td>Small</td><td>Moderate</td></tr>
+  <tr><td class="l">Far</td><td>Small</td><td>Small</td><td>Small</td></tr>
 </table>
-<p>In the aggregation (composition) step, the clipped outputs of all rules are combined into a single fuzzy set by the maximum method. Rules 2 and 6 share the Moderate consequent, so the larger strength is kept:</p>
+
+<h2><span class="n">4</span>INFERENCE</h2>
+<p>The firing strength &alpha; of each rule is the minimum of its two input memberships (AND = min), and the output set is clipped at &alpha;. Four rules fire for the example input (Table 4.1).</p>
+<div class="cap">Table 4.1&nbsp;&nbsp;&nbsp;Rules fired for 12 m and 70 km/h</div>
+<table class="t">
+  <tr><th class="l">Rule</th><th>&alpha; = min(&mu;<sub>distance</sub>, &mu;<sub>speed</sub>)</th></tr>
+  <tr><td class="l">IF Near AND Medium THEN Moderate</td><td>min(0.40, 0.50) = 0.40</td></tr>
+  <tr><td class="l">IF Near AND Fast THEN Sharp</td><td>min(0.40, 0.25) = 0.25</td></tr>
+  <tr><td class="l">IF Medium AND Medium THEN Small</td><td>min(0.13, 0.50) = 0.13</td></tr>
+  <tr><td class="l">IF Medium AND Fast THEN Moderate</td><td>min(0.13, 0.25) = 0.13</td></tr>
+</table>
+<p>The clipped sets are then combined by the maximum method. Moderate is fired by two rules, so the larger value is kept:</p>
 <table class="eqn">
   <tr><td class="e">Small = 0.13,&emsp;Moderate = max(0.40, 0.13) = 0.40,&emsp;Sharp = 0.25</td><td class="no">&hellip;(4.1)</td></tr>
-  <tr><td class="e">&mu;<sub>agg</sub>(<i>z</i>) = max[min(0.13, &mu;<sub>Small</sub>), min(0.40, &mu;<sub>Moderate</sub>), min(0.25, &mu;<sub>Sharp</sub>)]</td><td class="no">&hellip;(4.2)</td></tr>
 </table>
 
+<h2><span class="n">5</span>DEFUZZIFICATION</h2>
+<p>The Centre of Gravity (COG) method converts the aggregated set into one crisp steering angle (Figure 5.1):</p>
+<table class="eqn">
+  <tr><td class="e"><i>z</i>* = &int;&mu;(<i>z</i>)&middot;<i>z</i> d<i>z</i> / &int;&mu;(<i>z</i>) d<i>z</i> = 287.0 / 11.21 = 25.6&deg;</td><td class="no">&hellip;(5.1)</td></tr>
+</table>
 <figure>
-  <img src="figures/fig2_rule_evaluation.png" style="width:75%">
-  <figcaption>Figure 4.1&nbsp;&nbsp;&nbsp;Rule evaluation for the four fired rules; red areas are the consequent sets clipped at &alpha;</figcaption>
+  <img src="figures/fig3_aggregation_cog.png" style="width:78%">
+  <figcaption>Figure 5.1&nbsp;&nbsp;&nbsp;Aggregated output set and COG</figcaption>
 </figure>
+<p>The vehicle therefore steers 25.6&deg; away from the obstacle. A quick hand estimate using only the peak of each set (10&deg;, 25&deg; and 40&deg;) gives about 27&deg;, which is close, but COG uses the full shape of the clipped area.</p>
 
-<h2><span class="n">5</span>DEFUZZIFIER (DEFUZZIFICATION)</h2>
-<p>The aggregated fuzzy set is converted into one crisp steering command by the COG method, which finds the point on the <i>z</i>-axis that divides the aggregated area into two equal masses (Nurhasyimah 2026). Evaluated numerically over 0&ndash;45&deg; in 0.01&deg; steps, Equation (5.1) gives:</p>
-<table class="eqn">
-  <tr><td class="e"><i>z</i>* = &int;&mu;<sub>agg</sub>(<i>z</i>)&middot;<i>z</i> d<i>z</i> / &int;&mu;<sub>agg</sub>(<i>z</i>) d<i>z</i> = 287.0 / 11.21 = <b>25.60&deg;</b></td><td class="no">&hellip;(5.1)</td></tr>
-</table>
-<p>For comparison, the weighted average method uses a representative value for each output set (Small 10&deg;, Moderate 25&deg;, Sharp 42.5&deg;, the centre of its plateau):</p>
-<table class="eqn">
-  <tr><td class="e"><i>z</i>* = (0.13&times;10 + 0.40&times;25 + 0.25&times;42.5) / (0.13 + 0.40 + 0.25) = 21.96 / 0.783 = 28.03&deg;</td><td class="no">&hellip;(5.2)</td></tr>
-</table>
-<p>Figure 5.1 shows the aggregated set with the crisp value from each method, and Table 5.1 summarises them.</p>
+<h2><span class="n">6</span>CONTROL SURFACE AND SIMULATION</h2>
+<p>Figure 6.1 shows the output for all inputs. Steering increases as the obstacle gets nearer and the vehicle faster, from 10&deg; for a far obstacle up to about 40&deg; for a near obstacle at high speed. Figure 6.2 shows the same FIS in a 3D driving simulation, which gives the same 25.6&deg; at 12 m and 70 km/h.</p>
 <div class="side">
-  <figure>
-    <img src="figures/fig3_aggregation_cog.png" style="width:100%">
-    <figcaption>Figure 5.1&nbsp;&nbsp;&nbsp;Aggregated output set and defuzzified values</figcaption>
-  </figure>
-  <div>
-    <div class="cap" style="margin-top:0">Table 5.1&nbsp;&nbsp;&nbsp;Comparison of defuzzification methods</div>
-    <table class="t">
-      <tr><th class="l">Method</th><th>Steering angle</th></tr>
-      <tr><td class="l"><b>COG (selected)</b></td><td><b>25.60&deg;</b></td></tr>
-      <tr><td class="l">Weighted average</td><td>28.03&deg;</td></tr>
-      <tr><td class="l">Mean of maximum (MOM)</td><td>25.00&deg;</td></tr>
-      <tr><td class="l">First of maxima (FOM)</td><td>19.00&deg;</td></tr>
-      <tr><td class="l">Last of maxima (LOM)</td><td>31.00&deg;</td></tr>
-    </table>
-  </div>
-</div>
-<p>For an obstacle 12 m ahead at 70 km/h, the FIS therefore commands a steering angle of 25.6&deg;, a firm Moderate-to-Sharp avoidance manoeuvre. The weighted average overestimates the angle because the Sharp set is an asymmetric trapezoid, whereas the method is valid primarily for symmetrical output MFs (Nurhasyimah 2026). A simplified estimate that places Sharp at 40&deg; gives approximately 27&deg;; both shortcuts land close to the COG but ignore the true shape of the clipped area. The maxima methods consider only the Moderate plateau (19&ndash;31&deg;) and ignore the Sharp contribution, so MOM (25.0&deg;) happens to be close in this case, while FOM and LOM deviate by &plusmn;6&deg;. COG uses the whole aggregated shape and produces a smooth response, and it was therefore selected at the cost of more computation.</p>
-
-<h2><span class="n">6</span>CONTROL SURFACE AND DISCUSSION</h2>
-<p>Figure 6.1 shows the steering output for every input combination. The behaviour is consistent with the rule base. Steering increases as the distance decreases and as the speed increases: near the obstacle (0&ndash;10 m) above 90 km/h the output reaches 39&ndash;39.6&deg;, the maximum. A near obstacle at low speed gives a moderate 25&deg; turn, since there is time for a gentler manoeuvre. Between 20 and 35 m the angle remains Small (10&deg;) unless the vehicle is fast (up to 25&deg;), and from 40 m onwards it is 10&deg; at every speed. The transitions between plateaus are smooth because the fuzzy sets overlap, so the vehicle does not jerk between fixed steering levels.</p>
-<p>One limitation was identified. Because the smallest output set is centred at 10&deg;, COG never returns 0&deg;, even when no obstacle is nearby. A &ldquo;Straight&rdquo; output set, for example tri(0, 0, 5), assigned to the Far rules would allow the vehicle to hold its lane. The same FIS was also implemented in a 3D driving simulation (Figure 6.2); at the worked-example point, the simulation reproduces the membership degrees, the rule strengths and the 25.6&deg; output of Sections 2 to 5.</p>
-<div class="side" style="gap:4mm; align-items:flex-end">
-  <figure style="flex:0 0 38%">
+  <figure style="flex:0 0 37%">
     <img src="figures/fig4_control_surface.png" style="width:100%">
-    <figcaption>Figure 6.1&nbsp;&nbsp;&nbsp;FIS control surface (red dot = worked example)</figcaption>
+    <figcaption>Figure 6.1&nbsp;&nbsp;&nbsp;Control surface</figcaption>
   </figure>
   <figure style="flex:1 1 auto">
     <img src="figures/fig5_simulation.jpg" style="width:100%">
-    <figcaption>Figure 6.2&nbsp;&nbsp;&nbsp;3D driving simulation (Kuala Lumpur scene) at the worked-example point: obstacle 12.0 m ahead, 70 km/h, FIS output 25.6&deg; (the banner shows the wheel angle, 25.4&deg;, still settling)</figcaption>
+    <figcaption>Figure 6.2&nbsp;&nbsp;&nbsp;3D simulation at 12 m and 70 km/h</figcaption>
   </figure>
 </div>
 
 <h2><span class="n">7</span>CONCLUSION</h2>
-<p>A Mamdani FIS was developed for autonomous vehicle steering with distance to obstacle and vehicle speed as inputs. The fuzzifier uses triangular and trapezoidal MFs with explicit line equations, the knowledge base holds nine IF&ndash;THEN rules, the inference engine applies the minimum operator for AND with maximum aggregation, and the defuzzifier uses COG. For 12 m at 70 km/h the system outputs a steering angle of 25.6&deg;, and the control surface confirms that the controller steers harder as the obstacle becomes nearer and the vehicle faster. The accompanying Python source (fis_steering.py) reproduces every value and figure in this report.</p>
+<p>A Mamdani FIS with two inputs, nine rules and COG defuzzification was developed for autonomous vehicle steering. For an obstacle 12 m ahead at 70 km/h it gives a steering angle of 25.6&deg;, and the control surface shows that it steers harder when the obstacle is nearer and the vehicle is faster.</p>
 
-<div class="refs">
+<div class="refs newpage">
 <h2>REFERENCES</h2>
 <p>Mamdani, E.H. &amp; Assilian, S. 1975. An experiment in linguistic synthesis with a fuzzy logic controller. <i>International Journal of Man-Machine Studies</i> 7(1): 1-13.</p>
 <p>Nurhasyimah Abd Aziz. 2026. Fuzzy logic. Lecture notes KKMM4843 Artificial Intelligence in Manufacturing, Department of Mechanical and Manufacturing Engineering, Universiti Kebangsaan Malaysia, 19 October.</p>
-<p>scikit-fuzzy. n.d. Version 0.5.0. Python package. https://pypi.org/project/scikit-fuzzy/ [11 December 2026].</p>
-<p>Zadeh, L.A. 1965. Fuzzy sets. <i>Information and Control</i> 8(3): 338-353.</p>
 </div>
 
 </body>
