@@ -8,8 +8,21 @@
   --raw-ink-800: #1d2127;
   --raw-ink-700: #2a2f36;
   --raw-fog-50: #eef1f3;
-  --raw-fog-300: #b4bcc3;
-  --raw-fog-500: #8a939b;
+  --raw-fog-300: #cdd3d8;
+  --raw-fog-500: #a3acb4;
+  --raw-ink-600: #444c56;
+  --raw-paper: #ffffff;
+  --raw-snow-50: #f6f7f8;
+  --raw-snow-100: #eceff2;
+  --raw-snow-200: #dfe3e8;
+  --raw-snow-300: #c7cdd4;
+  --raw-slate-500: #59626b;
+  --raw-slate-700: #353d45;
+  --raw-slate-400: #9aa3ac;
+  --raw-teal-700: #0b7d6b;
+  --raw-blue-600: #2f6fd6;
+  --raw-amber-600: #b7780a;
+  --raw-red-600: #cf3f3a;
   --raw-mint-300: #6ee7cf;
   --raw-blue-400: #6b9bf2;
   --raw-amber-400: #f2b84b;
@@ -28,6 +41,33 @@
   --set-1: var(--raw-blue-400);
   --set-2: var(--raw-amber-400);
   --set-3: var(--raw-red-400);
+  --numeral: var(--raw-ink-600);
+  --paper: var(--raw-paper);
+  --heat-0: var(--raw-ink-900);
+  --heat-1: var(--raw-blue-400);
+  --heat-2: var(--raw-mint-300);
+  --heat-3: var(--raw-fog-50);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: var(--raw-snow-50);
+  --surface: var(--raw-paper);
+  --surface-2: var(--raw-snow-100);
+  --line: var(--raw-snow-200);
+  --line-strong: var(--raw-snow-300);
+  --foreground: var(--raw-ink-950);
+  --muted: var(--raw-slate-500);
+  --soft: var(--raw-slate-700);
+  --accent: var(--raw-teal-700);
+  --set-1: var(--raw-blue-600);
+  --set-2: var(--raw-amber-600);
+  --set-3: var(--raw-red-600);
+  --numeral: var(--raw-slate-400);
+  --heat-0: var(--raw-snow-100);
+  --heat-1: var(--raw-blue-400);
+  --heat-2: var(--raw-teal-700);
+  --heat-3: var(--raw-ink-950);
 }
 
 /* Tier 3: Tailwind theme */
@@ -44,6 +84,8 @@
   --color-set-1: var(--set-1);
   --color-set-2: var(--set-2);
   --color-set-3: var(--set-3);
+  --color-numeral: var(--numeral);
+  --color-paper: var(--paper);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --text-impact: 5.5rem;
@@ -71,6 +113,7 @@ html {
 }
 
 body {
+  transition: background-color 300ms var(--ease-entrance), color 300ms var(--ease-entrance);
   @apply bg-background text-foreground font-sans antialiased;
 }
 

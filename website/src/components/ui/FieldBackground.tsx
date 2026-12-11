@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { theme } from "@/lib/theme";
 
 /**
  * Interactive background: animated contour lines of a soft "membership" field.
@@ -13,9 +14,14 @@ export function FieldBackground() {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const styles = getComputedStyle(document.documentElement);
-    const lineColor = styles.getPropertyValue("--line-strong").trim() || "#2a2f36";
-    const accent = styles.getPropertyValue("--accent").trim() || "#6ee7cf";
+    let lineColor = "#2a2f36", accent = "#6ee7cf";
+    const readColors = () => {
+      const styles = getComputedStyle(document.documentElement);
+      lineColor = styles.getPropertyValue("--line-strong").trim() || lineColor;
+      accent = styles.getPropertyValue("--accent").trim() || accent;
+    };
+    readColors();
+    const unsubTheme = theme.subscribe(() => { readColors(); if (reduce) draw(0); });
 
     let w = 0, h = 0, dpr = 1, raf = 0, last = 0;
     const cell = 22;
@@ -112,6 +118,7 @@ export function FieldBackground() {
     document.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", onVis);
     return () => {
+      unsubTheme();
       cancelAnimationFrame(raf);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);

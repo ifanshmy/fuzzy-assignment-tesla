@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { asset, site } from "@/content/site";
 import { sound } from "@/lib/sound";
 import { SoundToggle } from "./SoundToggle";
+import { ThemeToggle } from "./ThemeToggle";
 import { ScrambleText } from "./ScrambleText";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -22,8 +23,8 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-background">
       <nav aria-label="Sections" className="mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-6 px-5 lg:px-10">
-        <a href="#top" className="font-mono text-eyebrow uppercase text-foreground" onPointerEnter={() => sound.hover()}>
-          FIS<span className="text-accent">/</span>{site.matric}
+        <a href="#top" className="whitespace-nowrap font-mono text-eyebrow uppercase text-foreground" onPointerEnter={() => sound.hover()}>
+          {site.author}<span className="text-accent">/</span>{site.matric}
         </a>
         <ul className="hidden items-center gap-6 xl:flex">
           {site.nav.map((n, i) => (
@@ -34,12 +35,13 @@ export function Nav() {
                 onClick={() => sound.click()}
                 className="whitespace-nowrap font-mono text-eyebrow uppercase text-muted transition-colors duration-150 ease-entrance hover:text-foreground"
               >
-                <span className="text-line-strong">0{i + 1}</span> <ScrambleText text={n.label} />
+                <span className="text-numeral">0{i + 1}</span> <ScrambleText text={n.label} />
               </a>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <SoundToggle />
           <a
             href={asset(site.links.pdf)}

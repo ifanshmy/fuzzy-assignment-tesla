@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
+import { theme } from "@/lib/theme";
 import { surface } from "@/lib/fis";
 import { sound } from "@/lib/sound";
 import { useFis } from "@/lib/useFis";
@@ -17,6 +18,7 @@ export function SurfaceMap() {
   const { d, v, set, r } = useFis();
   const canvas = useRef<HTMLCanvasElement>(null);
   const dragging = useRef(false);
+  const mode = useSyncExternalStore(theme.subscribe, theme.get, () => "dark" as const);
   const s = useMemo(() => surface(51, 61), []);
   const range = useMemo(() => { const flat = s.z.flat(); return [Math.min(...flat), Math.max(...flat)] as const; }, [s]);
 
@@ -24,7 +26,7 @@ export function SurfaceMap() {
     const [lo, hi] = range;
     const css = getComputedStyle(document.documentElement);
     const read = (n: string, f: string) => { const v = css.getPropertyValue(n).trim(); return hex(v.startsWith("#") ? v : f); };
-    const stops = [read("--raw-ink-900", "#13161a"), read("--raw-blue-400", "#6b9bf2"), read("--raw-mint-300", "#6ee7cf"), read("--raw-fog-50", "#eef1f3")];
+    const stops = [read("--heat-0", "#13161a"), read("--heat-1", "#6b9bf2"), read("--heat-2", "#6ee7cf"), read("--heat-3", "#eef1f3")];
     const c = canvas.current!;
     c.width = 51; c.height = 61;
     const ctx = c.getContext("2d")!;
@@ -35,7 +37,7 @@ export function SurfaceMap() {
       img.data[k] = R; img.data[k + 1] = G; img.data[k + 2] = B; img.data[k + 3] = 255;
     }));
     ctx.putImageData(img, 0, 0);
-  }, [s, range]);
+  }, [s, range, mode]);
 
   const pick = (e: React.PointerEvent<HTMLDivElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
@@ -82,7 +84,7 @@ export function SurfaceMap() {
         <span>x: distance (m) · y: speed (km/h)</span>
         <span className="flex items-center gap-2">
           {range[0].toFixed(0)}°
-          <span aria-hidden className="h-1.5 w-28 rounded-full" style={{ background: "linear-gradient(to right, var(--raw-ink-900), var(--raw-blue-400), var(--raw-mint-300), var(--raw-fog-50))" }} />
+          <span aria-hidden className="h-1.5 w-28 rounded-full" style={{ background: "linear-gradient(to right, var(--heat-0), var(--heat-1), var(--heat-2), var(--heat-3))" }} />
           {range[1].toFixed(1)}°
         </span>
       </figcaption>

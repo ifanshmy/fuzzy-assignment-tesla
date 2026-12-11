@@ -139,7 +139,7 @@ input[type=range]{width:140px;accent-color:var(--blue);height:30px}
   <div id="cluster" class="card">
    <div class="prnd"><span>P</span><span>R</span><span>N</span><span class="on">D</span></div>
    <div class="spd"><span id="spd">0</span><small>km/h</small></div>
-   <div class="set"><span class="ring"></span><span id="setV">60</span></div>
+   <div class="set"><span class="ring"></span><span id="setV">120</span></div>
   </div>
   <div id="banner" class="card">
    <svg class="ind" id="indL" viewBox="0 0 24 24"><path fill="currentColor" d="M10 4 2 12l8 8v-5h12V9H10z"/></svg>
@@ -149,7 +149,7 @@ input[type=range]{width:140px;accent-color:var(--blue);height:30px}
   <div id="loading">Building the city…</div>
  </div>
  <div id="dock" class="card">
-  <div class="grp spdc"><label for="tSpd">Set speed</label><input id="tSpd" type="range" min="10" max="120" step="5" value="60"><output id="tOut" for="tSpd">60 km/h</output></div>
+  <div class="grp spdc"><label for="tSpd">Set speed</label><input id="tSpd" type="range" min="10" max="120" step="5" value="120"><output id="tOut" for="tSpd">120 km/h</output></div>
   <div class="grp"><button class="btn" id="bAhead" title="Space">Obstacle ahead</button><button class="btn" id="bSudden">Sudden obstacle</button><button class="btn warn" id="bCrash" title="Spawns a stalled car the FIS does not see">Crash test</button></div>
   <div class="grp"><button class="btn on" id="bAuto" aria-pressed="true">Obstacles</button><button class="btn on" id="bTraffic" aria-pressed="true">Traffic</button></div>
   <div class="sp"></div>
@@ -756,8 +756,8 @@ function updateWaiting(){const b1=Math.ceil((S.z+14)/BLK);if(b1===waitBase)retur
 
 /* ================= Simulation ================= */
 const LANE=3.6,LANES=[-1,0,1],RANGE=50,RATIO=12,G=9.81,MU=.95;
-const S={x:0,z:0,psi:0,v:60/3.6,ax:0,swa:0,swaCmd:0,yaw:0,ay:0,roll:0,rollV:0,pitch:0,pitchV:0,spin:0,
- vSet:60/3.6,lane:0,mode:'cruise',dir:0,fisR:fis(50,60),obs:null,gap:RANGE,auto:true,traffic:true,nextSpawn:140,
+const S={x:0,z:0,psi:0,v:120/3.6,ax:0,swa:0,swaCmd:0,yaw:0,ay:0,roll:0,rollV:0,pitch:0,pitchV:0,spin:0,
+ vSet:120/3.6,lane:0,mode:'cruise',dir:0,fisR:fis(50,120),obs:null,gap:RANGE,auto:true,traffic:true,nextSpawn:140,
  paused:false,avoided:0,contacts:0,returnT:0,stopT:0,followT:0,lcCool:0,crashT:0,flashT:0,tSpawnT:0,lead:null};
 const laneX=l=>l*LANE;
 const myLane=()=>LANES.reduce((a,b)=>Math.abs(laneX(b)-S.x)<Math.abs(laneX(a)-S.x)?b:a);
@@ -1033,7 +1033,7 @@ let AC=null,snd=null,soundOn=true;
 function initSound(){if(AC){AC.resume();return;}try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  const src=()=>{const s=AC.createBufferSource();s.buffer=buf;s.loop=true;s.start();return s;};
- const master=AC.createGain();master.gain.value=soundOn?.55:0;master.connect(AC.destination);
+ const master=AC.createGain();master.gain.value=soundOn?1:0;master.connect(AC.destination);
  const chain=(type,f,q)=>{const s=src(),fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;const g=AC.createGain();g.gain.value=0;s.connect(fl).connect(g).connect(master);return g;};
  const o=AC.createOscillator();o.type='sawtooth';const of=AC.createBiquadFilter();of.type='lowpass';of.frequency.value=900;const og=AC.createGain();og.gain.value=0;o.connect(of).connect(og).connect(master);o.start();
  snd={buf,master,rg:chain('bandpass',380,.6),wg:chain('lowpass',700),sg:chain('bandpass',2300,7),og,o,lastBlink:false};}
@@ -1048,8 +1048,8 @@ function crashSound(sev){if(!snd||AC.state!=='running'||!soundOn)return;const t=
  for(let k=0;k<9;k++)noiseHit(t+.04+Math.random()*.45,rnd(.04,.12),'highpass',rnd(3500,7000),.22*a,0);
  for(let k=0;k<4;k++)noiseHit(t+.5+Math.random()*.9,rnd(.05,.15),'bandpass',rnd(600,1800),.12*a,4);}
 function soundTick(){if(!snd||AC.state!=='running')return;const v=S.v,t=AC.currentTime;
- snd.master.gain.setTargetAtTime(soundOn?.55:0,t,.05);
- snd.rg.gain.setTargetAtTime(Math.min(1,v/30)*.22,t,.1);snd.wg.gain.setTargetAtTime(Math.pow(v/33,2)*.22,t,.1);
+ snd.master.gain.setTargetAtTime(soundOn?1:0,t,.05);
+ snd.rg.gain.setTargetAtTime(Math.min(1,v/30)*.3,t,.1);snd.wg.gain.setTargetAtTime(Math.min(1.2,Math.pow(v/33,2))*.26,t,.1);
  snd.sg.gain.setTargetAtTime(smooth(4.5,8.5,-S.ax)*smooth(2,8,v)*.16+smooth(.5,.9,Math.abs(S.ay)/9)*smooth(10,20,v)*.08,t,.04);
  snd.o.frequency.setTargetAtTime(55+v*9,t,.08);snd.og.gain.setTargetAtTime(.012+Math.max(0,S.ax)*.01,t,.1);
  const on=S.sig!==0&&S.blink;if(on!==snd.lastBlink){snd.lastBlink=on;const c=AC.createOscillator(),g=AC.createGain();c.type='square';c.frequency.value=on?1900:1500;

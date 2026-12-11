@@ -11,6 +11,8 @@ export const site = {
   course: "KKMM4843 Artificial Intelligence in Manufacturing",
   assignment: "Fuzzy model individual assignment · Input–output set #1",
   matric: "A200958",
+  author: "Irfan Syahmi",
+  authorFull: "Irfan Syahmi bin Norazman",
   repo: "https://github.com/ifanshmy/fuzzy-assignment-tesla",
   links: {
     sim: "/sim/fuzzy-driving-sim.html",
@@ -30,7 +32,7 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "KKMM4843 · Fuzzy model assignment · A200958",
+  eyebrow: "KKMM4843 · Fuzzy model assignment · Irfan Syahmi · A200958",
   title: "A car that steers by degrees of truth.",
   lead:
     "Two sensor readings, nine linguistic rules, one crisp steering angle. This fuzzy inference system decides how hard to swerve when an obstacle appears, and it is driving the car below in real time.",
@@ -170,7 +172,7 @@ export const conclusion = {
     { label: "Python source", key: "python" },
     { label: "Simulation", key: "sim" },
   ] as const,
-  footer: "KKMM4843 · Matric A200958 · Built with Next.js",
+  footer: "Irfan Syahmi bin Norazman · A200958",
 };
 
 export const dock = {

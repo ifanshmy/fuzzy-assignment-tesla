@@ -66,7 +66,7 @@ export function Figures() {
         {figures.items.map((f, i) => (
           <li key={f.src} className="w-[min(78vw,26rem)] shrink-0 snap-start">
             <a href={asset(f.src)} target="_blank" rel="noopener" className="group block">
-              <div className="overflow-hidden rounded-md border border-line bg-foreground">
+              <div className="overflow-hidden rounded-md border border-line bg-paper">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export, figures are pre-sized PNG/JPG */}
                 <img src={asset(f.src)} alt={f.caption} loading="lazy"
                   className="aspect-[16/10] w-full object-contain transition-transform duration-500 ease-entrance group-hover:scale-[1.03]" />
