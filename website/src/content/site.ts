@@ -17,6 +17,7 @@ export const site = {
   links: {
     sim: "/sim/fuzzy-driving-sim.html",
     pdf: "/report/FIS_Steering_Report_A200958.pdf",
+    docx: "/report/FIS_Steering_Report_A200958.docx",
     html: "/report/report.html",
     python: "/report/fis_steering.py",
   },
@@ -168,6 +169,7 @@ export const conclusion = {
   closing: "Steer by degrees.",
   downloads: [
     { label: "Report (PDF)", key: "pdf" },
+    { label: "Report (Word)", key: "docx" },
     { label: "Python source", key: "python" },
     { label: "Simulation", key: "sim" },
   ] as const,
