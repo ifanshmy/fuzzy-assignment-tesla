@@ -52,6 +52,7 @@ export function SimFrame() {
           className="absolute inset-0 h-full w-full"
           onLoad={() => setLoaded(true)}
           allow="fullscreen; autoplay"
+          allowFullScreen
         />
         {!loaded && (
           <div className="absolute inset-0 grid place-items-center bg-surface font-mono text-eyebrow uppercase text-muted">

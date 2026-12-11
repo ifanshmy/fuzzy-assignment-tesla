@@ -170,6 +170,7 @@ input[type=range]{width:140px;accent-color:var(--blue);height:30px}
    <button class="btn icon on" id="bSound" aria-pressed="true" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="sndWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
    <button class="btn icon" id="bPause" title="Pause (P)"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pIco" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
    <button class="btn" id="bReset" title="R">Reset</button>
+   <button class="btn icon" id="bFull" aria-pressed="false" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path id="fsIco" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
   </div>
  </div>
  <aside id="panel">
@@ -1193,12 +1194,17 @@ document.querySelectorAll('#paints .sw').forEach(b=>b.onclick=()=>{const n=paint
 $('#bSound').onclick=e=>{soundOn=!soundOn;e.currentTarget.setAttribute('aria-pressed',soundOn);e.currentTarget.classList.toggle('on',soundOn);$('#sndWave').setAttribute('opacity',soundOn?1:.25);if(soundOn)initSound();};
 const togglePause=()=>{S.paused=!S.paused;$('#pIco').setAttribute('d',S.paused?'M8 5v14l11-7z':'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');};
 $('#bPause').onclick=togglePause;$('#bReset').onclick=reset;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const syncFs=()=>{const on=!!fsEl(),b=$('#bFull');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.title=on?'Exit fullscreen (F)':'Fullscreen (F)';
+ $('#fsIco').setAttribute('d',on?'M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3':'M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3');};
+const toggleFull=()=>{try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen)?.call(document);else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);}catch(e){}};
+$('#bFull').onclick=toggleFull;document.addEventListener('fullscreenchange',syncFs);document.addEventListener('webkitfullscreenchange',syncFs);
 const panelEl=$('#panel'),panelCue=$('#panelCue');
 const syncPanelCue=()=>{const rem=panelEl.scrollHeight-panelEl.scrollTop-panelEl.clientHeight;const hide=rem<=16;panelCue.classList.toggle('hide',hide);panelCue.setAttribute('aria-hidden',String(hide));};
 panelEl.addEventListener('scroll',syncPanelCue,{passive:true});
 $('#panelCueBtn').onclick=()=>panelEl.scrollBy({top:Math.round(panelEl.clientHeight*.65),behavior:'smooth'});
 window.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
- if(e.code==='Space'){e.preventDefault();spawnAhead('ahead');}else if(e.key==='p'||e.key==='P')togglePause();else if(e.key==='r'||e.key==='R')reset();else if(e.key==='c'||e.key==='C')setCam(camMode==='chase'?'top':'chase');});
+ if(e.code==='Space'){e.preventDefault();spawnAhead('ahead');}else if(e.key==='p'||e.key==='P')togglePause();else if(e.key==='r'||e.key==='R')reset();else if(e.key==='c'||e.key==='C')setCam(camMode==='chase'?'top':'chase');else if(e.key==='f'||e.key==='F')toggleFull();});
 
 /* ================= Resize, quality, loop ================= */
 function resize(){const r=view.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);
