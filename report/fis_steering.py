@@ -157,14 +157,15 @@ def steering(d, v):
 # ----------------------------------------------------------------------------
 COL = {"a": "#2b6cb0", "b": "#d69e2e", "c": "#c53030"}
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 8.5, "axes.titlesize": 9,
+    "font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif"],
+    "mathtext.fontset": "stix", "font.size": 8.5, "axes.titlesize": 9,
     "axes.labelsize": 8.5, "axes.spines.top": False, "axes.spines.right": False,
     "legend.frameon": False, "legend.fontsize": 7.5,
 })
 
 
 def fig_mfs(d0, v0, mu_d, mu_v):
-    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.05))
+    fig, axs = plt.subplots(1, 3, figsize=(5.8, 1.95))
     groups = [(DIST, dist_u, "Distance to obstacle (m)", d0, mu_d, f"(a) Distance, input = {d0:g} m"),
               (SPEED, speed_u, "Vehicle speed (km/h)", v0, mu_v, f"(b) Speed, input = {v0:g} km/h"),
               (STEER, steer_u, "Steering angle (°)", None, None, "(c) Steering angle")]
@@ -182,7 +183,7 @@ def fig_mfs(d0, v0, mu_d, mu_v):
         ax.set_xlim(u[0], u[-1]); ax.set_ylim(0, 1.32); ax.set_yticks([0, 0.5, 1])
         ax.set_xlabel(lab); ax.set_title(title, loc="left", pad=4)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=3,
-                  handlelength=1.2, columnspacing=0.8)
+                  handlelength=1.0, columnspacing=0.6, fontsize=7, handletextpad=0.4)
     axs[0].set_ylabel("Membership µ")
     fig.tight_layout(w_pad=1.2)
     fig.savefig(os.path.join(OUT, "fig1_membership.png"), dpi=300)
@@ -194,7 +195,7 @@ BOX = dict(fc="white", ec="none", alpha=0.9, pad=1.2)
 
 def fig_rules(d0, v0, alphas):
     active = [i for i, a in enumerate(alphas) if a > 0]
-    fig, axs = plt.subplots(len(active), 3, figsize=(7.2, 0.95 * len(active) + 0.35),
+    fig, axs = plt.subplots(len(active), 3, figsize=(5.8, 0.82 * len(active) + 0.35),
                             sharex="col")
     for r, i in enumerate(active):
         dn, vn, sn = RULES[i]
@@ -230,7 +231,7 @@ def fig_rules(d0, v0, alphas):
 
 
 def fig_aggregate(agg, clipped, alphas, z_cog, z_wa, z_mom, fom, lom):
-    fig, ax = plt.subplots(figsize=(4.3, 2.75))
+    fig, ax = plt.subplots(figsize=(3.5, 2.55))
     for name, c in zip(STEER, COL.values()):
         ax.plot(steer_u, STEER_MF[name], color=c, lw=0.9, ls="--", alpha=0.7, label=name)
     ax.fill_between(steer_u, agg, color="#718096", alpha=0.35, label="Aggregated (max)")
@@ -248,7 +249,7 @@ def fig_aggregate(agg, clipped, alphas, z_cog, z_wa, z_mom, fom, lom):
             fontsize=6.8, color="#2f855a", bbox=BOX)
     ax.set_xlim(0, 45); ax.set_ylim(0, 1.05)
     ax.set_xlabel("Steering angle (°)"); ax.set_ylabel("Membership µ")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=4, fontsize=6.8,
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, fontsize=6.8,
               handlelength=1.6, columnspacing=0.9)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "fig3_aggregation_cog.png"), dpi=300)
@@ -260,17 +261,17 @@ def fig_surface(d0, v0, z0):
     V = np.linspace(0, 120, 61)
     DD, VV = np.meshgrid(D, V)
     ZZ = np.vectorize(steering)(DD, VV)
-    fig = plt.figure(figsize=(3.4, 2.75))
+    fig = plt.figure(figsize=(2.9, 2.45))
     ax = fig.add_subplot(111, projection="3d")
     ax.plot_surface(DD, VV, ZZ, cmap=cm.viridis, linewidth=0, antialiased=True,
                     rcount=51, ccount=51)
     ax.scatter([d0], [v0], [z0 + 0.6], color="red", s=18, depthshade=False)
     ax.set_xlabel("Distance (m)", labelpad=-2)
     ax.set_ylabel("Speed (km/h)", labelpad=-2)
-    ax.set_zlabel("Steering (°)", labelpad=-4)
+    ax.set_zlabel("Steering (°)", labelpad=0)
     ax.tick_params(labelsize=6.5, pad=-1)
     ax.view_init(elev=28, azim=-130)
-    fig.subplots_adjust(left=0, right=0.95, bottom=0.04, top=1)
+    fig.subplots_adjust(left=0.12, right=0.97, bottom=0.05, top=1)
     fig.savefig(os.path.join(OUT, "fig4_control_surface.png"), dpi=300)
     plt.close(fig)
     return ZZ
