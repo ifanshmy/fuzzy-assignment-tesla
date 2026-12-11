@@ -39,7 +39,7 @@ export const hero = {
     "Two sensor readings, nine linguistic rules, one crisp steering angle. This fuzzy inference system decides how hard to swerve when an obstacle appears, and it is driving the car below in real time.",
   ctaPrimary: "Explore the model",
   ctaSecondary: "Open full screen",
-  simShield: "Click to drive",
+  simShield: "Rotate to drive",
   simShieldHint: "Mouse and wheel control the camera. Move the pointer out to scroll the page.",
   stats: [
     { value: "2", label: "Inputs" },
