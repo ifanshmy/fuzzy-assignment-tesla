@@ -4,47 +4,35 @@ import { SimFrame } from "./SimFrame";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      aria-label="Fuzzy steering controller overview"
-      className="relative flex min-h-[100svh] flex-col justify-between bg-background pt-20 pb-6 lg:h-[100svh] lg:max-h-[980px] lg:pt-[5.25rem] lg:pb-6"
-    >
-      <div className="wrap flex flex-1 flex-col justify-between gap-5">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-end" data-enter>
-          <div className="lg:col-span-7">
-            <p className="font-mono text-eyebrow uppercase text-accent">{hero.eyebrow}</p>
-            <h1 className="mt-2.5 font-display text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.038em] text-foreground sm:text-[2.85rem] lg:text-[3.35rem]">
-              {hero.title}
-            </h1>
-          </div>
-          <div className="lg:col-span-5 lg:pl-4">
-            <p className="max-w-[48ch] text-[0.975rem] leading-[1.55] text-soft">{hero.lead}</p>
-            <HeroButtons simHref={asset(site.links.sim)} />
-          </div>
+    <section id="top" aria-label="Introduction" className="relative mx-auto max-w-[90rem] px-5 pt-24 lg:px-10 lg:pt-28">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-enter>
+        <div className="lg:col-span-8">
+          <p className="text-sm text-accent">KKMM4843 — Fuzzy steering inference system</p>
+          <h1 className="mt-4 text-[2.75rem] font-medium leading-[0.98] tracking-[-0.042em] text-foreground sm:text-display lg:text-impact">
+            {hero.title}
+          </h1>
         </div>
-
-        <div className="min-h-[20rem] flex-1 lg:min-h-0" data-enter data-enter-delay="1">
-          <SimFrame />
+        <div className="lg:col-span-4">
+          <p className="max-w-[44ch] text-lead text-soft">{hero.lead}</p>
+          <HeroButtons simHref={asset(site.links.sim)} />
         </div>
-
-        <dl
-          className="grid grid-cols-2 border-t border-line pt-4 md:grid-cols-4"
-          data-enter
-          data-enter-delay="2"
-        >
-          {hero.stats.map((s, i) => (
-            <div
-              key={s.label}
-              className={`py-2 ${i % 2 ? "pl-4" : ""} md:pl-5 md:first:pl-0 ${i ? "md:border-l md:border-line" : ""}`}
-            >
-              <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted">{s.label}</dt>
-              <dd className="mt-1 font-mono text-[1.5rem] font-medium leading-none tracking-[-0.03em] tabular-nums text-foreground sm:text-[1.75rem]">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
+
+      <div className="mt-10 lg:mt-14" data-enter data-enter-delay="1">
+        <SimFrame />
+      </div>
+
+      <dl className="mt-10 grid grid-cols-2 border-y border-line md:grid-cols-4" data-enter data-enter-delay="2">
+        {hero.stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`py-6 ${i % 2 ? "pl-5" : ""} md:pl-5 md:first:pl-0 ${i ? "md:border-l md:border-line" : ""}`}
+          >
+            <dt className="text-xs text-muted">{s.label}</dt>
+            <dd className="mt-2 font-mono text-[2rem] tracking-[-0.04em] tabular-nums text-foreground">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

@@ -23,36 +23,33 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-background/95 backdrop-blur-md">
-      <nav aria-label="Primary navigation" className="wrap flex h-16 items-center justify-between gap-4">
+      <nav aria-label="Sections" className="mx-auto flex h-14 max-w-[90rem] items-center justify-between gap-6 px-5 lg:px-10">
         <a
           href="#top"
-          className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap font-mono text-eyebrow uppercase text-foreground"
+          className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-foreground"
           onPointerEnter={() => sound.hover()}
           onClick={() => setOpen(false)}
         >
-          <span aria-hidden className="inline-block h-2 w-2 rounded-xs bg-accent" />
-          <span className="font-medium tracking-[0.06em]">{site.author}</span>
-          <span className="text-muted">/</span>
-          <span className="text-muted">{site.matric}</span>
+          {site.author} <span className="font-mono text-xs text-accent">{site.matric}</span>
         </a>
 
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden items-center gap-7 xl:flex">
           {site.nav.map((n, i) => (
             <li key={n.id}>
               <a
                 href={`#${n.id}`}
                 onPointerEnter={() => sound.hover()}
                 onClick={() => sound.click()}
-                className="link-underline inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap font-mono text-eyebrow uppercase text-muted transition-colors duration-150 hover:text-foreground"
+                className="whitespace-nowrap text-[0.8125rem] text-muted transition-colors duration-150 ease-entrance hover:text-foreground"
               >
-                <span className="text-numeral">0{i + 1}</span>
-                <span>{n.label}</span>
+                <span className="mr-1.5 font-mono text-[0.6875rem] text-numeral">0{i + 1}</span>
+                {n.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <SoundToggle />
           <a
@@ -60,24 +57,20 @@ export function Nav() {
             target="_blank"
             rel="noopener"
             onClick={() => sound.click()}
-            className="btn-primary hidden !min-h-10 !px-3.5 !text-xs font-mono uppercase tracking-[0.06em] sm:inline-flex"
+            className="hidden h-8 items-center whitespace-nowrap rounded-full bg-accent px-4 text-xs font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90 sm:inline-flex"
           >
-            Download PDF
+            Report PDF
           </a>
           <button
             type="button"
             onClick={() => { setOpen((v) => !v); sound.click(); }}
             aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="grid h-11 w-11 place-items-center rounded-md border border-line text-foreground transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 lg:hidden"
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="grid h-9 w-9 place-items-center rounded-full border border-line text-foreground transition-colors hover:border-line-strong xl:hidden"
           >
-            <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-              {open ? (
-                <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
-              ) : (
-                <path d="M3 6h14M3 10h14M3 14h14" strokeLinecap="round" />
-              )}
+            <svg viewBox="0 0 18 18" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+              {open ? <path d="M4 4l10 10M14 4L4 14" /> : <path d="M3 5.5h12M3 9h12M3 12.5h12" />}
             </svg>
           </button>
         </div>
@@ -85,16 +78,16 @@ export function Nav() {
 
       {open && (
         <div
-          id="mobile-menu"
-          className="fixed inset-x-0 top-16 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-line bg-background p-6 lg:hidden"
+          id="mobile-nav"
+          className="fixed inset-x-0 top-14 bottom-0 z-50 flex flex-col justify-between overflow-y-auto border-t border-line bg-background px-6 py-8 xl:hidden"
         >
-          <ul className="grid gap-1">
+          <ul className="grid">
             {site.nav.map((n, i) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   onClick={() => { setOpen(false); sound.click(); }}
-                  className="flex min-h-14 items-center justify-between border-b border-line font-display text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-accent"
+                  className="flex items-center justify-between border-b border-line py-4 text-2xl font-medium tracking-[-0.02em] text-foreground transition-colors hover:text-accent"
                 >
                   <span>{n.label}</span>
                   <span className="font-mono text-xs text-muted">0{i + 1}</span>
@@ -102,26 +95,15 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 grid gap-3 pb-6">
-            <a
-              href={asset(site.links.pdf)}
-              target="_blank"
-              rel="noopener"
-              onClick={() => { setOpen(false); sound.click(); }}
-              className="btn-primary w-full"
-            >
-              Download PDF report
-            </a>
-            <a
-              href={asset(site.links.sim)}
-              target="_blank"
-              rel="noopener"
-              onClick={() => { setOpen(false); sound.click(); }}
-              className="btn-secondary w-full"
-            >
-              Launch full simulation ↗
-            </a>
-          </div>
+          <a
+            href={asset(site.links.pdf)}
+            target="_blank"
+            rel="noopener"
+            onClick={() => { setOpen(false); sound.click(); }}
+            className="mt-8 inline-flex h-11 w-full items-center justify-center rounded-full bg-accent text-sm font-medium text-accent-ink"
+          >
+            Download report PDF
+          </a>
         </div>
       )}
     </header>

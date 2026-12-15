@@ -4,15 +4,14 @@ import { sound } from "@/lib/sound";
 
 export function HeroButtons({ simHref }: { simHref: string }) {
   return (
-    <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+    <div className="mt-6 flex flex-wrap gap-3">
       <a
         href="#problem"
         onPointerEnter={() => sound.hover()}
         onClick={() => sound.click()}
-        className="btn-primary w-full sm:w-auto"
+        className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-ink transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
       >
         <span>{hero.ctaPrimary}</span>
-        <span aria-hidden>↓</span>
       </a>
       <a
         href={simHref}
@@ -20,10 +19,9 @@ export function HeroButtons({ simHref }: { simHref: string }) {
         rel="noopener"
         onPointerEnter={() => sound.hover()}
         onClick={() => sound.click()}
-        className="btn-secondary w-full sm:w-auto"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm text-soft transition-colors duration-150 hover:border-foreground hover:text-foreground active:scale-[0.98]"
       >
         <span>{hero.ctaSecondary}</span>
-        <span aria-hidden>↗</span>
       </a>
     </div>
   );

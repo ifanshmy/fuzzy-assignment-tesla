@@ -9,15 +9,10 @@ export function DownloadLink({ href, label }: { href: string; label: string }) {
       rel="noopener"
       onPointerEnter={() => sound.hover()}
       onClick={() => sound.click()}
-      className="group flex min-h-12 items-center justify-between border-b border-line py-3 text-base text-foreground transition-colors duration-150 hover:text-accent"
+      className="group flex items-center justify-between border-b border-line py-4 text-[1.05rem] transition-colors duration-150 ease-entrance hover:text-accent"
     >
-      <span className="link-underline">{label}</span>
-      <span
-        aria-hidden
-        className="font-mono text-sm text-muted transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-      >
-        ↗
-      </span>
+      {label}
+      <span aria-hidden className="transition-transform duration-200 ease-entrance group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
     </a>
   );
 }

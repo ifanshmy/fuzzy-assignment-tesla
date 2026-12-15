@@ -1,7 +1,9 @@
 "use client";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { asset, hero, site } from "@/content/site";
 import { sound } from "@/lib/sound";
+import { Brackets } from "../ui/Brackets";
 
 /**
  * The live 3D simulation. A shield sits on top until the visitor clicks, so the
@@ -38,42 +40,51 @@ export function SimFrame() {
   };
 
   return (
-    <div
-      className="relative h-full min-h-[20rem] w-full overflow-hidden rounded-md border border-line bg-surface"
-      onPointerLeave={() => setActive(false)}
-    >
-      <iframe
-        ref={frame}
-        src={asset(site.links.sim)}
-        title="Live 3D simulation of the fuzzy steering controller"
-        className="absolute inset-0 h-full w-full"
-        onLoad={() => setLoaded(true)}
-        allow="fullscreen; autoplay"
-        allowFullScreen
-      />
-      {!loaded && (
-        <div className="absolute inset-0 grid place-items-center bg-surface font-mono text-eyebrow uppercase text-muted">
-          Loading 3D simulation…
+    <div className="relative" onPointerLeave={() => setActive(false)}>
+      <div className="relative">
+        <Brackets className="text-accent/65" />
+        <div className="relative h-[min(80vh,56vw)] min-h-[26rem] overflow-hidden rounded-[0.375rem] border border-line bg-surface short:h-[85vh]">
+          <iframe
+            ref={frame}
+            src={asset(site.links.sim)}
+            title="Live 3D simulation of the fuzzy steering controller"
+            className="absolute inset-0 h-full w-full"
+            onLoad={() => setLoaded(true)}
+            allow="fullscreen; autoplay"
+            allowFullScreen
+          />
+          {!loaded && (
+            <div className="absolute inset-0 grid place-items-center bg-surface text-xs text-muted">
+              Loading simulation…
+            </div>
+          )}
+          <AnimatePresence>
+            {!active && (
+              <motion.button
+                type="button"
+                onClick={engage}
+                onPointerEnter={() => sound.hover()}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="group absolute inset-0 grid cursor-pointer place-items-center bg-background/15"
+                aria-label={`${hero.simShield}. ${hero.simShieldHint}`}
+              >
+                <span className="flex items-center gap-3 rounded-full border border-foreground/20 bg-background/85 py-2 pl-2 pr-5 text-xs font-medium text-foreground backdrop-blur-sm transition-transform duration-150 ease-entrance group-hover:scale-[1.03]">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-accent-ink">
+                    <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor" aria-hidden>
+                      <path d="M4 2.5v11l9-5.5z" />
+                    </svg>
+                  </span>
+                  {hero.simShield}
+                </span>
+              </motion.button>
+            )}
+          </AnimatePresence>
         </div>
-      )}
-      {!active && (
-        <button
-          type="button"
-          onClick={engage}
-          onPointerEnter={() => sound.hover()}
-          className="group absolute inset-0 grid cursor-pointer place-items-center bg-background/15 transition-colors duration-200 hover:bg-background/5"
-          aria-label={`${hero.simShield}. ${hero.simShieldHint}`}
-        >
-          <span className="inline-flex min-h-12 items-center gap-3 rounded-md border border-foreground/25 bg-background/90 px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-foreground shadow-lg backdrop-blur-sm transition-transform duration-150 group-hover:-translate-y-0.5 group-active:translate-y-px group-active:scale-[0.985]">
-            <span className="grid h-6 w-6 place-items-center rounded-xs bg-accent text-accent-ink">
-              <svg viewBox="0 0 16 16" className="h-3 w-3" fill="currentColor" aria-hidden>
-                <path d="M4 2.5v11l9-5.5z" />
-              </svg>
-            </span>
-            {hero.simShield}
-          </span>
-        </button>
-      )}
+      </div>
+      <p className="mt-3 text-xs text-muted">{hero.simShieldHint}</p>
     </div>
   );
 }
