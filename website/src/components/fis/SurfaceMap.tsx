@@ -26,7 +26,7 @@ export function SurfaceMap() {
     const [lo, hi] = range;
     const css = getComputedStyle(document.documentElement);
     const read = (n: string, f: string) => { const v = css.getPropertyValue(n).trim(); return hex(v.startsWith("#") ? v : f); };
-    const stops = [read("--heat-0", "#131316"), read("--heat-1", "#7aa6d8"), read("--heat-2", "#D3AD7F"), read("--heat-3", "#EAEBE6")];
+    const stops = [read("--heat-0", "#121215"), read("--heat-1", "#7aa6d8"), read("--heat-2", "#D3AD7F"), read("--heat-3", "#EAEBE6")];
     const c = canvas.current!;
     c.width = 51; c.height = 61;
     const ctx = c.getContext("2d")!;

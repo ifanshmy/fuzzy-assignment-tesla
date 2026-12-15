@@ -14,7 +14,7 @@ export function FieldBackground() {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let lineColor = "#2a2f36", accent = "#6ee7cf";
+    let lineColor = "#2e2e34", accent = "#D3AD7F";
     const readColors = () => {
       const styles = getComputedStyle(document.documentElement);
       lineColor = styles.getPropertyValue("--line-strong").trim() || lineColor;
