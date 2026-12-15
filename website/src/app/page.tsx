@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <FisProvider>
       <Nav />
-      <main>
+      <main id="main-content">
         <Hero />
         <Problem />
         <Fuzzifier />

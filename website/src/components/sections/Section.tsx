@@ -1,28 +1,45 @@
-import { Reveal } from "../motion/Reveal";
-import { Parallax } from "../motion/Parallax";
-import { ScrambleText } from "../ui/ScrambleText";
-
-export function Section({ id, index, title, lead, children }:
-  { id: string; index: string; title: string; lead?: string; children: React.ReactNode }) {
+export function Section({
+  id,
+  index,
+  title,
+  lead,
+  band = "default",
+  children,
+}: {
+  id: string;
+  index: string;
+  title: string;
+  lead?: string;
+  band?: "default" | "surface";
+  children: React.ReactNode;
+}) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative mx-auto max-w-[90rem] px-5 py-24 lg:px-10 lg:py-32">
-      <div className="grid gap-6 border-t border-line pt-8 lg:grid-cols-12">
-        <div className="relative lg:col-span-5">
-          <Parallax travel={30}>
-            <p aria-hidden className="font-mono text-[5rem] leading-none tracking-[-0.06em] text-numeral lg:text-[7rem]">{index}</p>
-          </Parallax>
-          <h2 id={`${id}-title`} className="mt-2 text-display">
-            <ScrambleText text={title} />
-            <span className="text-accent">.</span>
-          </h2>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`relative flex flex-col justify-center border-t border-line py-20 lg:min-h-[calc(100svh-4rem)] lg:py-24 ${
+        band === "surface" ? "bg-surface" : "bg-background"
+      }`}
+    >
+      <div className="wrap">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-eyebrow uppercase text-accent">Section {index}</p>
+            <h2
+              id={`${id}-title`}
+              className="mt-2 font-display text-[2rem] font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-display"
+            >
+              {title}
+            </h2>
+          </div>
+          {lead && (
+            <div className="lg:col-span-7 lg:pl-6">
+              <p className="max-w-[62ch] text-lead text-soft">{lead}</p>
+            </div>
+          )}
         </div>
-        {lead && (
-          <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-6">
-            <p className="max-w-[60ch] text-lead text-soft">{lead}</p>
-          </Reveal>
-        )}
+        <div className="mt-10 lg:mt-14">{children}</div>
       </div>
-      <div className="mt-12 lg:mt-16">{children}</div>
     </section>
   );
 }

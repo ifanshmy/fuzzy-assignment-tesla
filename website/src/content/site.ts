@@ -33,19 +33,19 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "KKMM4843 · Fuzzy model assignment · Irfan Syahmi · A200958",
-  title: "A car that steers by degrees of truth.",
+  eyebrow: "KKMM4843 · Autonomous Vehicle FIS · A200958",
+  title: "Fuzzy steering controller for autonomous vehicles.",
   lead:
-    "Two sensor readings, nine linguistic rules, one crisp steering angle. This fuzzy inference system decides how hard to swerve when an obstacle appears, and it is driving the car below in real time.",
-  ctaPrimary: "Explore the model",
-  ctaSecondary: "Open full screen",
-  simShield: "Rotate to drive",
-  simShieldHint: "Mouse and wheel control the camera. Move the pointer out to scroll the page.",
+    "A Mamdani fuzzy inference engine turning obstacle distance and speed into a crisp steering angle — driving the 3D vehicle below in real time.",
+  ctaPrimary: "Inspect the model",
+  ctaSecondary: "Launch full simulation",
+  simShield: "Engage 3D simulation",
+  simShieldHint: "Click to steer camera and audio; move pointer outside to scroll.",
   stats: [
-    { value: "2", label: "Inputs" },
-    { value: "9", label: "Rules" },
-    { value: "4", label: "Fire at 12 m, 70 km/h" },
-    { value: "25.60°", label: "COG steering output" },
+    { value: "2", label: "Crisp inputs" },
+    { value: "9", label: "Mamdani rules" },
+    { value: "4", label: "Active at 12 m, 70 km/h" },
+    { value: "25.60°", label: "COG steering angle" },
   ],
 };
 

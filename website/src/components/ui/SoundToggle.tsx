@@ -10,7 +10,7 @@ export function SoundToggle() {
       onClick={() => sound.set(!on)}
       aria-pressed={on}
       aria-label={on ? "Turn sound effects off" : "Turn sound effects on"}
-      className="group flex h-8 items-center whitespace-nowrap gap-2 rounded-full border border-line px-3 font-mono text-eyebrow uppercase text-soft transition-colors duration-150 ease-entrance hover:border-line-strong hover:text-foreground"
+      className="flex h-11 items-center gap-2 whitespace-nowrap rounded-md border border-line px-3 font-mono text-eyebrow uppercase text-soft transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-foreground active:scale-[0.97]"
     >
       <span aria-hidden className="flex h-3 items-end gap-[2px]">
         {[0.5, 1, 0.7, 0.35].map((hgt, i) => (
@@ -21,7 +21,7 @@ export function SoundToggle() {
           />
         ))}
       </span>
-      {on ? "Sound" : "Muted"}
+      <span className="hidden sm:inline">{on ? "Sound" : "Muted"}</span>
     </button>
   );
 }
