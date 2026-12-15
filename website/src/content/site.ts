@@ -33,7 +33,7 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "KKMM4843 · Fuzzy model assignment · Irfan Syahmi · A200958",
+  eyebrow: "KKMM4843 Artificial Intelligence in Manufacturing",
   title: "A car that steers by degrees of truth.",
   lead:
     "Two sensor readings, nine linguistic rules, one crisp steering angle. This fuzzy inference system decides how hard to swerve when an obstacle appears, and it is driving the car below in real time.",

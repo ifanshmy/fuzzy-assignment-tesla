@@ -86,7 +86,7 @@
   --color-set-3: var(--set-3);
   --color-numeral: var(--numeral);
   --color-paper: var(--paper);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-geist-mono);
   --text-impact: 5.5rem;
   --text-impact--line-height: 0.95;
