@@ -1,84 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  /* Tier 1: raw palette — automotive telemetry obsidian & signal vermilion (zero violet) */
-  --raw-obsidian-990: #0a0b0d;
-  --raw-obsidian-950: #111317;
-  --raw-obsidian-900: #181b21;
-  --raw-obsidian-800: #232830;
-  --raw-obsidian-700: #343b47;
-  --raw-obsidian-600: #4c5564;
+  /* Tier 1: raw palette — charcoal #202225, warm bone #EAEBE6, brushed brass #D3AD7F */
+  --raw-charcoal-950: #202225;
+  --raw-charcoal-900: #26292d;
+  --raw-charcoal-850: #2e3136;
+  --raw-charcoal-800: #34383e;
+  --raw-charcoal-700: #474c54;
+  --raw-charcoal-600: #5c626b;
 
-  --raw-alabaster-50: #f3f2ee;
-  --raw-alabaster-200: #d5d7dc;
-  --raw-alabaster-400: #939aa6;
+  --raw-bone-50: #EAEBE6;
+  --raw-bone-200: #c8cac3;
+  --raw-bone-400: #969992;
 
   --raw-paper: #ffffff;
-  --raw-chalk-50: #f5f4f0;
-  --raw-chalk-100: #ebe9e2;
-  --raw-chalk-200: #dcd9d0;
-  --raw-chalk-300: #c4c0b5;
-  --raw-slate-500: #575d68;
-  --raw-slate-700: #2d323b;
-  --raw-slate-400: #8c929c;
+  --raw-stone-50: #f4f5f1;
+  --raw-stone-100: #e0e2db;
+  --raw-stone-200: #d1d3cb;
+  --raw-stone-300: #b7bab0;
+  --raw-slate-500: #61656b;
+  --raw-slate-700: #3a3d42;
+  --raw-slate-400: #878a84;
 
-  --raw-vermilion-500: #f05a28;
-  --raw-vermilion-600: #d44615;
-  --raw-cobalt-400: #5b96f7;
-  --raw-cobalt-600: #2463c9;
-  --raw-amber-400: #eab340;
-  --raw-amber-600: #b27307;
-  --raw-emerald-400: #34c38f;
-  --raw-emerald-600: #0f8a5f;
+  --raw-brass-400: #D3AD7F;
+  --raw-brass-700: #9c7645;
+  --raw-steel-400: #7aa6d8;
+  --raw-steel-700: #33679e;
+  --raw-coral-400: #d87a6a;
+  --raw-coral-700: #b55040;
 
   /* Tier 2: semantic roles (dark default) */
-  --background: var(--raw-obsidian-990);
-  --surface: var(--raw-obsidian-950);
-  --surface-2: var(--raw-obsidian-900);
-  --line: var(--raw-obsidian-800);
-  --line-strong: var(--raw-obsidian-700);
-  --foreground: var(--raw-alabaster-50);
-  --muted: var(--raw-alabaster-400);
-  --soft: var(--raw-alabaster-200);
-  --accent: var(--raw-vermilion-500);
-  --accent-ink: var(--raw-obsidian-990);
+  --background: var(--raw-charcoal-950);
+  --surface: var(--raw-charcoal-900);
+  --surface-2: var(--raw-charcoal-850);
+  --line: var(--raw-charcoal-800);
+  --line-strong: var(--raw-charcoal-700);
+  --foreground: var(--raw-bone-50);
+  --muted: var(--raw-bone-400);
+  --soft: var(--raw-bone-200);
+  --accent: var(--raw-brass-400);
+  --accent-ink: var(--raw-charcoal-950);
 
   /* Fuzzy sets: 1 = Near/Slow/Small, 2 = Medium/Moderate, 3 = Far/Fast/Sharp */
-  --set-1: var(--raw-cobalt-400);
-  --set-2: var(--raw-amber-400);
-  --set-3: var(--raw-vermilion-500);
-  --numeral: var(--raw-obsidian-600);
+  --set-1: var(--raw-steel-400);
+  --set-2: var(--raw-brass-400);
+  --set-3: var(--raw-coral-400);
+  --numeral: var(--raw-charcoal-600);
   --paper: var(--raw-paper);
 
   /* Control surface heat ramp */
-  --heat-0: var(--raw-obsidian-900);
-  --heat-1: var(--raw-cobalt-400);
-  --heat-2: var(--raw-amber-400);
-  --heat-3: var(--raw-vermilion-500);
+  --heat-0: var(--raw-charcoal-850);
+  --heat-1: var(--raw-steel-400);
+  --heat-2: var(--raw-brass-400);
+  --heat-3: var(--raw-bone-50);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --background: var(--raw-chalk-50);
-  --surface: var(--raw-paper);
-  --surface-2: var(--raw-chalk-100);
-  --line: var(--raw-chalk-200);
-  --line-strong: var(--raw-chalk-300);
-  --foreground: var(--raw-obsidian-950);
+  --background: var(--raw-bone-50);
+  --surface: var(--raw-stone-50);
+  --surface-2: var(--raw-stone-100);
+  --line: var(--raw-stone-200);
+  --line-strong: var(--raw-stone-300);
+  --foreground: var(--raw-charcoal-950);
   --muted: var(--raw-slate-500);
   --soft: var(--raw-slate-700);
-  --accent: var(--raw-vermilion-600);
-  --accent-ink: var(--raw-paper);
+  --accent: var(--raw-brass-700);
+  --accent-ink: var(--raw-stone-50);
 
-  --set-1: var(--raw-cobalt-600);
-  --set-2: var(--raw-amber-600);
-  --set-3: var(--raw-vermilion-600);
+  --set-1: var(--raw-steel-700);
+  --set-2: var(--raw-brass-700);
+  --set-3: var(--raw-coral-700);
   --numeral: var(--raw-slate-400);
 
-  --heat-0: var(--raw-chalk-100);
-  --heat-1: var(--raw-cobalt-400);
-  --heat-2: var(--raw-amber-400);
-  --heat-3: var(--raw-vermilion-600);
+  --heat-0: var(--raw-stone-100);
+  --heat-1: var(--raw-steel-400);
+  --heat-2: var(--raw-brass-400);
+  --heat-3: var(--raw-charcoal-950);
 }
 
 @theme inline {

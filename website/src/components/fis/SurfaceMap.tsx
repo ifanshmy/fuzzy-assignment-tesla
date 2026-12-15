@@ -32,10 +32,10 @@ export function SurfaceMap() {
       return hex(val.startsWith("#") ? val : f);
     };
     const stops = [
-      read("--heat-0", "#181b21"),
-      read("--heat-1", "#5b96f7"),
-      read("--heat-2", "#eab340"),
-      read("--heat-3", "#f05a28"),
+      read("--heat-0", "#2e3136"),
+      read("--heat-1", "#7aa6d8"),
+      read("--heat-2", "#D3AD7F"),
+      read("--heat-3", "#EAEBE6"),
     ];
     const c = canvas.current!;
     c.width = 51;

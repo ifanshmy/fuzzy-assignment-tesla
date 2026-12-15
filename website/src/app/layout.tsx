@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0b0d" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f4f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#202225" },
+    { media: "(prefers-color-scheme: light)", color: "#EAEBE6" },
   ],
 };
 
@@ -54,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {/* design-taste-frontend: software · obsidian+vermilion · Space Grotesk + Inter + IBM Plex Mono · crisp single-screen hero + pulsing FIS signal diagram */}
+        {/* design-taste-frontend: software · #202225 charcoal + #EAEBE6 bone + #D3AD7F brass · Space Grotesk + Inter + IBM Plex Mono */}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-accent focus:px-4 focus:text-sm focus:font-medium focus:text-accent-ink"
