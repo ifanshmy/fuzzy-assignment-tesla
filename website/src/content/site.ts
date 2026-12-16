@@ -16,8 +16,8 @@ export const site = {
   repo: "https://github.com/ifanshmy/fuzzy-assignment-tesla",
   links: {
     sim: "/sim/fuzzy-driving-sim.html",
-    pdf: "/report/FIS_Steering_Report_A200958.pdf",
-    docx: "/report/FIS_Steering_Report_A200958.docx",
+    pdf: "/report/FIS%20Steering%20Irfan%20Syahmi%20(A200958).pdf",
+    docx: "/report/FIS%20Steering%20Irfan%20Syahmi%20(A200958).docx",
     html: "/report/report.html",
     python: "/report/fis_steering.py",
   },
