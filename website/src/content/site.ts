@@ -2,7 +2,7 @@
 // Source: report/report.html and report/fis_steering.py.
 
 export const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-export const asset = (path: string) => `${base}${path}`;
+export const asset = (path: string) => (/^https?:\/\//.test(path) ? path : `${base}${path}`);
 
 export const site = {
   title: "Fuzzy steering FIS · KKMM4843",
@@ -17,7 +17,7 @@ export const site = {
   links: {
     sim: "/sim/fuzzy-driving-sim.html",
     pdf: "/report/FIS%20Steering%20Irfan%20Syahmi%20(A200958).pdf",
-    docx: "/report/FIS%20Steering%20Irfan%20Syahmi%20(A200958).docx",
+    docx: "https://1drv.ms/w/c/0c0230dae6c3b334/IQD7U9KnZ0d6SJfg5is-cL5iATXnyvUneOFnduEo8e_jO58?e=6Kqjk6",
     html: "/report/report.html",
     python: "/report/fis_steering.py",
   },
